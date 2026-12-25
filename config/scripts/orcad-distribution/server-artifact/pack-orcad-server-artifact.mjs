@@ -54,7 +54,7 @@ const LAUNCHER = 'bin/orca-ide'
 
 /** Published name without the libc suffix: only glibc slots are published. */
 export function orcaServerArtifactName(target) {
-  const match = /^(linux|darwin)-(x64|arm64)(?:-glibc)?$/.exec(target)
+  const match = /^(linux|darwin)-(x64|arm64)(?:-glibc|-musl)?$/.exec(target)
   if (!match) {
     throw new Error(
       `No server-only artifact for ${target}; use linux-x64-glibc or linux-arm64-glibc`
